@@ -33,7 +33,37 @@ public class Proveedor {
                     "El rut debe escribirse sin puntos y con guion"
             );
         }
+        String numeroRut = rut.substring(0, rut.length() - 2);
+        char digitoVerificador = rut.charAt(rut.length() - 1);
+
+        int suma = 0;
+        int multiplicador = 2;
+        for (int i = numeroRut.length() - 1; i >= 0; i--){
+            suma += Character.getNumericValue(numeroRut.charAt(i)) * multiplicador;
+            multiplicador ++;
+            if (multiplicador > 7){
+                multiplicador = 2;
+            }
+        }
+        int resto = suma % 11;
+        int resultado = 11 - resto;
+
+        String digitoEsperado;
+        if (resultado == 11) {
+            digitoEsperado = "0";
+        } else if (resultado == 10){
+            digitoEsperado = "K";
+        } else {
+            digitoEsperado = String.valueOf(resultado);
+        }
+        if (!digitoVerificadorEquals(digitoVerificador, digitoEsperado)){
+            throw new IllegalArgumentException("El RUT no es valido.");
+        }
         this.rut = rut;
+    }
+
+    private boolean digitoVerificadorEquals(char digito, String esperado) {
+        return String.valueOf(digito).equals(esperado);
     }
 
     public String getNombre() {
@@ -41,8 +71,8 @@ public class Proveedor {
     }
 
     public void setNombre(String nombre) {
-        if (nombre == null || nombre.trim().isEmpty()) {
-            throw new IllegalArgumentException("El NOMBRE no puede estar vacio.");
+        if (nombre == null || nombre.trim().length() < 3) {
+            throw new IllegalArgumentException("El nombre debe tener al menos 3 caracteres.");
         }
         this.nombre = nombre.trim();
     }
@@ -53,7 +83,7 @@ public class Proveedor {
 
     public void setTelefono(String telefono) {
         if (telefono == null || !telefono.trim().matches("[0-9]{9}")) {
-            throw new IllegalArgumentException("El TELEFONO debe tener 9 números.");
+            throw new IllegalArgumentException("El telefono debe tener 9 números.");
         }
         this.telefono = telefono.trim();
     }

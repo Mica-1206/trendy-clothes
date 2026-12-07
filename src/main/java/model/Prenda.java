@@ -5,12 +5,24 @@ public abstract class Prenda {
     private String nombre;
     private double precioBase;
     private String estado;
+    private Proveedor proveedor;
 
-    public Prenda(String codigo, String nombre, double precioBase) {
+    public Prenda(String codigo, String nombre, double precioBase, Proveedor proveedor) {
         setCodigo(codigo);
         setNombre(nombre);
         setPrecioBase(precioBase);
         setEstado("Ingresada");
+        setProveedor(proveedor);
+    }
+
+    public Proveedor getProveedor() {
+        return proveedor;
+    }
+    public void setProveedor(Proveedor proveedor){
+        if (proveedor == null) {
+            throw new IllegalArgumentException("La prenda debe tener un proveedor");
+        }
+        this.proveedor = proveedor;
     }
 
     public String getCodigo() {
