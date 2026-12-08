@@ -87,4 +87,8 @@ public class Proveedor {
         }
         this.telefono = telefono.trim();
     }
+    @Override
+    public String toString() {
+        return nombre;
+    }
 }

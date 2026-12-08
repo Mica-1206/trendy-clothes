@@ -1,0 +1,50 @@
+.main-continer{
+    -fx-background-color: #F7F3EF;
+}
+.sidebar{
+    -fx-background-color: #292626;
+    -fx-padding: 30px 20px;
+}
+.logo{
+    -fx-text-fill: #E8C8C5;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+.content{
+    -fx-padding: 40px;
+}
+.page-title{
+    -fx-text-fill: #292626;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+.description{
+    -fx-text-fill: #202626;
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+}
+.info card{
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-padding: 22px;
+    -fx-pref-width: 220px;
+    -fx-pref-height: 110px;
+}
+.number{
+    -fx-text-fill: #A97878;
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+}
+.button {
+    -fx-background-color: #B88989;
+    -fx-text-fill: white;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px 16px;
+    -fx-cursor: hand;
+}
+.button:hover {
+    -fx-background-color: #9F7070;
+}
+.separator .line {
+    -fx-border-color: #514848;
+}
