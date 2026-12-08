@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controller.PrendaController"
+            prefWidth="1100"
+            prefHeight="700"
+            stylesheets="@../css/estilos.css"
+            styleClass="main-container">
+
+    <top>
+        <VBox spacing="8" styleClass="content">
+            <Button text="← Volver al inicio"
+                    onAction="#volverInicio"
+                    styleClass="button"/>
+            <Label text="Administración de prendas"
+                   styleClass="welcome-title"/>
+            <Label text="Registra y administra las prendas de Trendy Clothes."
+                   styleClass="description"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="20" styleClass="content">
+
+            <VBox spacing="12" styleClass="info-card">
+                <Label text="Datos de la prenda"
+                       styleClass="section-title"/>
+
+                <GridPane hgap="12" vgap="12">
+                    <Label text="Código:" GridPane.rowIndex="0"
+                           GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtCodigo"
+                               promptText="ABC-123"
+                               GridPane.rowIndex="0"
+                               GridPane.columnIndex="1"/>
+
+                    <Label text="Nombre:" GridPane.rowIndex="1"
+                           GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtNombre"
+                               GridPane.rowIndex="1"
+                               GridPane.columnIndex="1"/>
+
+                    <Label text="Precio base:" GridPane.rowIndex="2"
+                           GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtPrecio"
+                               promptText="Ej: 25000"
+                               GridPane.rowIndex="2"
+                               GridPane.columnIndex="1"/>
+
+                    <Label text="Proveedor:" GridPane.rowIndex="3"
+                           GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbProveedor"
+                              promptText="Selecciona un proveedor"
+                              GridPane.rowIndex="3"
+                              GridPane.columnIndex="1"/>
+
+                    <Label text="Tipo de prenda:" GridPane.rowIndex="4"
+                           GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbTipo"
+                              promptText="Selecciona el tipo"
+                              GridPane.rowIndex="4"
+                              GridPane.columnIndex="1"/>
+
+                    <Label text="Estado:"
+                           GridPane.rowIndex="5"
+                           GridPane.columnIndex="0"/>
+
+                    <ComboBox fx:id="cmbEstado"
+                              promptText="Selecciona el estado"
+                              GridPane.rowIndex="5"
+                              GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <Label text="Características específicas"
+                       styleClass="section-title"/>
+
+                <GridPane fx:id="panelEspecifico"
+                          hgap="12" vgap="12">
+                </GridPane>
+
+                <HBox spacing="10">
+                    <Button text="Registrar"
+                            onAction="#registrar"/>
+
+                    <Button text="Actualizar"
+                            onAction="#actualizar"/>
+
+                    <Button text="Eliminar"
+                            onAction="#eliminar"/>
+
+                    <Button text="Limpiar"
+                            onAction="#limpiarFormulario"/>
+                </HBox>
+
+            </VBox>
+
+            <Label text="Prendas registradas"
+                   styleClass="section-title"/>
+
+            <TableView fx:id="tablaPrendas"
+                       VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo"
+                                 text="Código" prefWidth="110"/>
+                    <TableColumn fx:id="colNombre"
+                                 text="Nombre" prefWidth="180"/>
+                    <TableColumn fx:id="colTipo"
+                                 text="Tipo" prefWidth="110"/>
+                    <TableColumn fx:id="colProveedor"
+                                 text="Proveedor" prefWidth="180"/>
+                    <TableColumn fx:id="colEstado"
+                                 text="Estado" prefWidth="130"/>
+                    <TableColumn fx:id="colPrecio"
+                                 text="Precio final" prefWidth="130"/>
+                </columns>
+            </TableView>
+
+        </VBox>
+    </center>
+
+</BorderPane>

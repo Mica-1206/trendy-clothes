@@ -64,6 +64,15 @@
                               promptText="Selecciona el tipo"
                               GridPane.rowIndex="4"
                               GridPane.columnIndex="1"/>
+
+                    <Label text="Estado:"
+                           GridPane.rowIndex="5"
+                           GridPane.columnIndex="0"/>
+
+                    <ComboBox fx:id="cmbEstado"
+                              promptText="Selecciona el estado"
+                              GridPane.rowIndex="5"
+                              GridPane.columnIndex="1"/>
                 </GridPane>
 
                 <Label text="Características específicas"
@@ -72,6 +81,20 @@
                 <GridPane fx:id="panelEspecifico"
                           hgap="12" vgap="12">
                 </GridPane>
+
+                <HBox spacing="10">
+                    <Button text="Registrar"
+                            onAction="#registrar"/>
+
+                    <Button text="Actualizar"
+                            onAction="#actualizar"/>
+
+                    <Button text="Eliminar"
+                            onAction="#eliminar"/>
+
+                    <Button text="Limpiar"
+                            onAction="#limpiarFormulario"/>
+                </HBox>
 
             </VBox>
 

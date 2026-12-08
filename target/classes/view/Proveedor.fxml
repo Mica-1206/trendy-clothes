@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controller.ProveedorController"
+            prefWidth="1100"
+            prefHeight="700"
+            stylesheets="@../css/estilos.css"
+            styleClass="main-container">
+    <top>
+        <VBox spacing="8" styleClass="content">
+            <Button text="← Volver al inicio"
+                    onAction="#volverInicio"/>
+            <Label text="Administracion de proveedores"
+                   styleClass="welcome-title"/>
+            <Label text="Registra, consulta y administra tus proveedores."
+                   styleClass="description"/>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="20" styleClass="content">
+
+            <VBox spacing="12" styleClass="info-card">
+                <Label text="Datos del proveedor"
+                       styleClass="section-title"/>
+
+                <GridPane hgap="12" vgap="12">
+                    <Label text="RUT:" GridPane.rowIndex="0"
+                           GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtRut"
+                               promptText="12345678-5"
+                               GridPane.rowIndex="0"
+                               GridPane.columnIndex="1"/>
+                    <Label text="Nombre:" GridPane.rowIndex="1"
+                           GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtNombre"
+                               promptText="Nombre del proveedor"
+                               GridPane.rowIndex="1"
+                               GridPane.columnIndex="1"/>
+
+                    <Label text="Teléfono:" GridPane.rowIndex="2"
+                           GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtTelefono"
+                               promptText="912345678"
+                               GridPane.rowIndex="2"
+                               GridPane.columnIndex="1"/>
+                </GridPane>
+                <HBox spacing="10">
+                    <Button text="Registrar" onAction="#registrar"/>
+                    <Button text="Actualizar" onAction="#actualizar"/>
+                    <Button text="Eliminar" onAction="#eliminar"/>
+                    <Button text="Limpiar" onAction="#limpiar"/>
+                </HBox>
+            </VBox>
+
+            <Label text="Proveedores registrados"
+                   styleClass="section-title"/>
+
+            <TableView fx:id="tablaProveedores"
+                       VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colRut" text="RUT" prefWidth="180"/>
+                    <TableColumn fx:id="colNombre" text="Nombre" prefWidth="350"/>
+                    <TableColumn fx:id="colTelefono" text="Teléfono" prefWidth="180"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>

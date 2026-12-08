@@ -6,6 +6,8 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -21,6 +23,8 @@ import java.util.List;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.beans.property.ReadOnlyDoubleWrapper;
 import model.Superior;
+import repository.PrendaJdbcRepository;
+import model.Inferior;
 
 public class PrendaController {
     @FXML
@@ -56,6 +60,13 @@ public class PrendaController {
     private GridPane panelEspecifico;
     private final ProveedorJdbcRepository repositorioProveedor =
             new ProveedorJdbcRepository();
+
+    private final PrendaJdbcRepository repositorioPrenda =
+            new PrendaJdbcRepository();
+
+    @FXML
+    private ComboBox<String> cmbEstado;
+
     @FXML
     public void initialize() {
         cmbTipo.setItems(
@@ -68,7 +79,29 @@ public class PrendaController {
         cargarProveedores();
         configurarTabla();
 
+        cmbEstado.setItems(
+                FXCollections.observableArrayList(
+                        "Ingresada",
+                        "En exhibición",
+                        "Reservada",
+                        "Vendida"
+                )
+        );
+
+        cmbEstado.setValue("Ingresada");
+
+        tablaPrendas.getSelectionModel()
+                .selectedItemProperty()
+                .addListener((observable, anterior, seleccionada) -> {
+                    if (seleccionada != null) {
+                        mostrarPrendaSeleccionada(seleccionada);
+                    }
+                });
+
+        cargarPrendas();
+
     }
+
     private void configurarTabla() {
         colCodigo.setCellValueFactory(
                 dato -> new ReadOnlyStringWrapper(
@@ -190,5 +223,393 @@ public class PrendaController {
         alerta.setHeaderText("Problema al cargar información");
         alerta.setContentText(mensaje);
         alerta.showAndWait();
+
     }
+
+    private void cargarPrendas() {
+        try {
+            List<Prenda> prendas = repositorioPrenda.listar();
+
+            tablaPrendas.setItems(FXCollections.observableArrayList(prendas));
+        }
+        catch (SQLException | IllegalArgumentException e) {
+            mostrarError("No se pudieron cargar los prendas: " + e.getMessage());
+        }
+    }
+
+    @FXML
+    private void registrar() {
+
+        try {
+
+            if (cmbProveedor.getValue() == null) {
+                throw new IllegalArgumentException(
+                        "Seleccione un proveedor."
+                );
+            }
+
+            if (cmbTipo.getValue() == null) {
+                throw new IllegalArgumentException(
+                        "Seleccione el tipo de prenda."
+                );
+            }
+
+            String codigo = txtCodigo.getText();
+            String nombre = txtNombre.getText();
+
+            double precioBase;
+
+            try {
+                precioBase = Double.parseDouble(
+                        txtPrecio.getText().trim()
+                );
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException(
+                        "Ingrese el precio sin puntos ni comas. Ejemplo: 10000."
+                );
+            }
+
+            Proveedor proveedor = cmbProveedor.getValue();
+            Prenda prenda;
+
+            if ("Superior".equals(cmbTipo.getValue())) {
+
+                if (cmbTalla == null || cmbTalla.getValue() == null
+                        || cmbManga == null || cmbManga.getValue() == null) {
+
+                    throw new IllegalArgumentException(
+                            "Seleccione la talla y el tipo de manga."
+                    );
+                }
+
+                prenda = new Superior(
+                        codigo,
+                        nombre,
+                        precioBase,
+                        proveedor,
+                        cmbTalla.getValue(),
+                        cmbManga.getValue()
+                );
+
+            } else if ("Inferior".equals(cmbTipo.getValue())) {
+
+                if (txtCintura == null
+                        || cmbCorte == null
+                        || cmbCorte.getValue() == null) {
+
+                    throw new IllegalArgumentException(
+                            "Complete la talla de cintura y seleccione el corte."
+                    );
+                }
+
+                int cintura;
+
+                try {
+                    cintura = Integer.parseInt(
+                            txtCintura.getText().trim()
+                    );
+                } catch (NumberFormatException e) {
+                    throw new IllegalArgumentException(
+                            "La talla de cintura debe ser un número entero."
+                    );
+                }
+
+                prenda = new Inferior(
+                        codigo,
+                        nombre,
+                        precioBase,
+                        proveedor,
+                        cintura,
+                        cmbCorte.getValue()
+                );
+
+            } else {
+                throw new IllegalArgumentException(
+                        "El tipo de prenda no es válido."
+                );
+            }
+
+            repositorioPrenda.registrar(prenda);
+
+            javafx.scene.control.Alert alerta =
+                    new javafx.scene.control.Alert(
+                            javafx.scene.control.Alert.AlertType.INFORMATION
+                    );
+
+            alerta.setTitle("Registro correcto");
+            alerta.setHeaderText(null);
+            alerta.setContentText("Prenda registrada correctamente.");
+            alerta.showAndWait();
+
+            limpiarFormulario();
+            cargarPrendas();
+
+        } catch (IllegalArgumentException e) {
+
+            mostrarError(e.getMessage());
+
+        } catch (SQLException e) {
+
+            if (e.getErrorCode() == 1) {
+                mostrarError("Ya existe una prenda con ese código.");
+            } else {
+                mostrarError(
+                        "No se pudo registrar la prenda: "
+                                + e.getMessage()
+                );
+            }
+        }
+    }
+
+    @FXML
+    private void limpiarFormulario() {
+
+        txtCodigo.clear();
+        txtNombre.clear();
+        txtPrecio.clear();
+
+        cmbProveedor.getSelectionModel().clearSelection();
+        cmbTipo.getSelectionModel().clearSelection();
+
+        panelEspecifico.getChildren().clear();
+
+        cmbTalla = null;
+        cmbManga = null;
+        txtCintura = null;
+        cmbCorte = null;
+
+        tablaPrendas.getSelectionModel().clearSelection();
+
+        txtCodigo.setEditable(true);
+        cmbEstado.setValue("Ingresada");
+        txtCodigo.requestFocus();
+    }
+
+    @FXML
+    private void eliminar() {
+
+        Prenda seleccionada = tablaPrendas
+                .getSelectionModel()
+                .getSelectedItem();
+
+        if (seleccionada == null) {
+            mostrarError("Seleccione una prenda de la tabla.");
+            return;
+        }
+
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+
+        confirmacion.setTitle("Confirmar eliminación");
+        confirmacion.setHeaderText(null);
+        confirmacion.setContentText(
+                "¿Desea eliminar la prenda "
+                        + seleccionada.getCodigo()
+                        + " — " + seleccionada.getNombre() + "?"
+        );
+
+        if (confirmacion.showAndWait().orElse(ButtonType.CANCEL)
+                != ButtonType.OK) {
+            return;
+        }
+
+        try {
+
+            repositorioPrenda.eliminar(seleccionada.getCodigo());
+
+            limpiarFormulario();
+            cargarPrendas();
+
+            Alert aviso = new Alert(Alert.AlertType.INFORMATION);
+            aviso.setTitle("Eliminación correcta");
+            aviso.setHeaderText(null);
+            aviso.setContentText("Prenda eliminada correctamente.");
+            aviso.showAndWait();
+
+        } catch (SQLException e) {
+            mostrarError(
+                    "No se pudo eliminar la prenda: "
+                            + e.getMessage()
+            );
+        }
+    }
+
+    private void mostrarPrendaSeleccionada(Prenda prenda) {
+
+        txtCodigo.setText(prenda.getCodigo());
+        txtCodigo.setEditable(false);
+
+        txtNombre.setText(prenda.getNombre());
+        txtPrecio.setText(
+                String.format(java.util.Locale.ROOT,
+                        "%.0f", prenda.getPrecioBase())
+        );
+
+        cmbEstado.setValue(prenda.getEstado());
+
+        cmbProveedor.getSelectionModel().clearSelection();
+
+        for (Proveedor proveedor : cmbProveedor.getItems()) {
+            if (proveedor.getRut().equals(
+                    prenda.getProveedor().getRut())) {
+
+                cmbProveedor.setValue(proveedor);
+                break;
+            }
+        }
+
+        if (prenda instanceof Superior superior) {
+
+            cmbTipo.setValue("Superior");
+            mostrarCamposEspecificos();
+
+            cmbTalla.setValue(superior.getTalla());
+            cmbManga.setValue(superior.getManga());
+
+        } else if (prenda instanceof Inferior inferior) {
+
+            cmbTipo.setValue("Inferior");
+            mostrarCamposEspecificos();
+
+            txtCintura.setText(
+                    String.valueOf(inferior.getTallaCintura())
+            );
+
+            cmbCorte.setValue(inferior.getCorte());
+        }
+    }
+
+    @FXML
+    private void actualizar() {
+
+        Prenda seleccionada = tablaPrendas
+                .getSelectionModel()
+                .getSelectedItem();
+
+        if (seleccionada == null) {
+            mostrarError("Seleccione una prenda de la tabla.");
+            return;
+        }
+
+        try {
+
+            if (cmbProveedor.getValue() == null) {
+                throw new IllegalArgumentException(
+                        "Seleccione un proveedor."
+                );
+            }
+
+            if (cmbTipo.getValue() == null) {
+                throw new IllegalArgumentException(
+                        "Seleccione el tipo de prenda."
+                );
+            }
+
+            if (cmbEstado.getValue() == null) {
+                throw new IllegalArgumentException(
+                        "Seleccione el estado."
+                );
+            }
+
+            double precioBase;
+
+            try {
+                precioBase = Double.parseDouble(
+                        txtPrecio.getText().trim()
+                );
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException(
+                        "Ingrese el precio sin puntos ni comas. Ejemplo: 10000."
+                );
+            }
+
+            // Usamos el código del registro seleccionado: no se modifica.
+            String codigo = seleccionada.getCodigo();
+            String nombre = txtNombre.getText();
+            Proveedor proveedor = cmbProveedor.getValue();
+
+            Prenda prenda;
+
+            if ("Superior".equals(cmbTipo.getValue())) {
+
+                if (cmbTalla == null || cmbTalla.getValue() == null
+                        || cmbManga == null || cmbManga.getValue() == null) {
+
+                    throw new IllegalArgumentException(
+                            "Seleccione la talla y el tipo de manga."
+                    );
+                }
+
+                prenda = new Superior(
+                        codigo,
+                        nombre,
+                        precioBase,
+                        proveedor,
+                        cmbTalla.getValue(),
+                        cmbManga.getValue()
+                );
+
+            } else if ("Inferior".equals(cmbTipo.getValue())) {
+
+                if (txtCintura == null
+                        || cmbCorte == null
+                        || cmbCorte.getValue() == null) {
+
+                    throw new IllegalArgumentException(
+                            "Complete la talla de cintura y seleccione el corte."
+                    );
+                }
+
+                int cintura;
+
+                try {
+                    cintura = Integer.parseInt(
+                            txtCintura.getText().trim()
+                    );
+                } catch (NumberFormatException e) {
+                    throw new IllegalArgumentException(
+                            "La talla de cintura debe ser un número entero."
+                    );
+                }
+
+                prenda = new Inferior(
+                        codigo,
+                        nombre,
+                        precioBase,
+                        proveedor,
+                        cintura,
+                        cmbCorte.getValue()
+                );
+
+            } else {
+                throw new IllegalArgumentException(
+                        "El tipo de prenda no es válido."
+                );
+            }
+
+            prenda.setEstado(cmbEstado.getValue());
+
+            repositorioPrenda.actualizar(prenda);
+
+            limpiarFormulario();
+            cargarPrendas();
+
+            Alert aviso = new Alert(Alert.AlertType.INFORMATION);
+            aviso.setTitle("Actualización correcta");
+            aviso.setHeaderText(null);
+            aviso.setContentText("Prenda actualizada correctamente.");
+            aviso.showAndWait();
+
+        } catch (IllegalArgumentException e) {
+
+            mostrarError(e.getMessage());
+
+        } catch (SQLException e) {
+
+            mostrarError(
+                    "No se pudo actualizar la prenda: "
+                            + e.getMessage()
+            );
+        }
+    }
+
 }

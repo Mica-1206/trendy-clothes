@@ -1,4 +1,4 @@
-.main-continer{
+.main-container{
     -fx-background-color: #F7F3EF;
 }
 .sidebar{
@@ -23,7 +23,7 @@
     -fx-font-size: 19px;
     -fx-font-weight: bold;
 }
-.info card{
+.info-card{
     -fx-background-color: white;
     -fx-background-radius: 12px;
     -fx-padding: 22px;

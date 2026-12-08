@@ -1,0 +1,15 @@
+C:\Users\minja\Downloads\trendy-clothes\src\main\java\app\Launcher.java
+C:\Users\minja\Downloads\trendy-clothes\src\main\java\config\ConexionBD.java
+C:\Users\minja\Downloads\trendy-clothes\src\main\java\config\PruebaConexion.java
+C:\Users\minja\Downloads\trendy-clothes\src\main\java\controller\InicioController.java
+C:\Users\minja\Downloads\trendy-clothes\src\main\java\controller\PrendaController.java
+C:\Users\minja\Downloads\trendy-clothes\src\main\java\controller\ProveedorController.java
+C:\Users\minja\Downloads\trendy-clothes\src\main\java\model\Inferior.java
+C:\Users\minja\Downloads\trendy-clothes\src\main\java\model\Prenda.java
+C:\Users\minja\Downloads\trendy-clothes\src\main\java\model\Promocionable.java
+C:\Users\minja\Downloads\trendy-clothes\src\main\java\model\Proveedor.java
+C:\Users\minja\Downloads\trendy-clothes\src\main\java\model\PruebaModelo.java
+C:\Users\minja\Downloads\trendy-clothes\src\main\java\model\Superior.java
+C:\Users\minja\Downloads\trendy-clothes\src\main\java\repository\PrendaJdbcRepository.java
+C:\Users\minja\Downloads\trendy-clothes\src\main\java\repository\ProveedorJdbcRepository.java
+C:\Users\minja\Downloads\trendy-clothes\src\main\java\repository\PruebaRepository.java

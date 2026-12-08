@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            stylesheets="@../css/estilos.css"
+            fx:controller="controller.InicioController"
+            prefWidth="1100"
+            prefHeight="700"
+            styleClass="main-container">
+
+
+    <left>
+        <VBox spacing="25" prefWidth="220" styleClass="sidebar">
+            <Label text="TRENDY CLOTHES" styleClass="logo"/>
+            <Separator/>
+            <Button text="Inicio"
+                    maxWidth="Infinity"
+                    onAction= "#mostrarInicio"/>
+            <Button text="Prendas"
+                    maxWidth="Infinity"
+                    onAction="#mostrarPrendas"/>
+            <Button text="Proveedores"
+                    maxWidth="Infinity"
+                    onAction="#mostrarProveedores"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="Salir"
+                    maxWidth="Infinity"
+                    onAction="#salir"/>
+
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="25" styleClass="content">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Panel principal" styleClass="page-title"/>
+            </HBox>
+            <Label text="Bienvenida a Trendy Clothes"
+                   styleClass="welcome-title"/>
+            <Label text="Gestiona tus prendas y proveedores desde un solo lugar"
+                   styleClass="description"/>
+            <HBox spacing="20">
+                <VBox spacing="10" styleClass="info-card">
+                    <Label text="Prendas registradas"/>
+                    <Label text="0" styleClass="number"/>
+                </VBox>
+                <VBox spacing="10" styleClass="info-card">
+                    <Label text="proveedores"/>
+                    <Label text="0" styleClass="number"/>
+                </VBox>
+            </HBox>
+            <Label text="Accesos rápidos" styleClass="section-title"/>
+            <HBox spacing="15">
+                <Button text="Gestionar prendas"/>
+                <Button text="Gestionar proveedores"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
