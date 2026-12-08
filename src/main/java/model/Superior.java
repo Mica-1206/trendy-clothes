@@ -41,6 +41,8 @@ public class Superior extends Prenda implements Promocionable {
 
         this.manga = manga.trim().toLowerCase();
     }
+
+    @Override
     public double calcularPrecioFinal(){
         double precioFinal = getPrecioBase();
         if(manga.equals("larga")){

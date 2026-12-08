@@ -15,15 +15,6 @@ public abstract class Prenda {
         setProveedor(proveedor);
     }
 
-    public Proveedor getProveedor() {
-        return proveedor;
-    }
-    public void setProveedor(Proveedor proveedor){
-        if (proveedor == null) {
-            throw new IllegalArgumentException("La prenda debe tener un proveedor");
-        }
-        this.proveedor = proveedor;
-    }
 
     public String getCodigo() {
         return codigo;
@@ -67,4 +58,15 @@ public abstract class Prenda {
         }
         this.estado = estado;
     }
+    public Proveedor getProveedor() {
+        return proveedor;
+    }
+    public void setProveedor(Proveedor proveedor){
+        if (proveedor == null) {
+            throw new IllegalArgumentException("La prenda debe tener un proveedor");
+        }
+        this.proveedor = proveedor;
+    }
+
+    public abstract double calcularPrecioFinal();
 }
