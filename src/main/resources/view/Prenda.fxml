@@ -23,103 +23,110 @@
         </VBox>
     </top>
 
+
     <center>
-        <VBox spacing="20" styleClass="content">
+        <ScrollPane fitToWidth="true"
+                    fitToHeight="false"
+                    hbarPolicy="NEVER"
+                    vbarPolicy="AS_NEEDED">
+            <content>
+                <VBox spacing="20" styleClass="content">
 
-            <VBox spacing="12" styleClass="info-card">
-                <Label text="Datos de la prenda"
-                       styleClass="section-title"/>
+                    <VBox spacing="12" styleClass="info-card">
+                        <Label text="Datos de la prenda"
+                               styleClass="section-title"/>
+                        <GridPane hgap="12" vgap="12">
+                            <Label text="Código:" GridPane.rowIndex="0"
+                                   GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtCodigo"
+                                       promptText="ABC-123"
+                                       GridPane.rowIndex="0"
+                                       GridPane.columnIndex="1"/>
+                            <Label text="Nombre:" GridPane.rowIndex="1"
+                                   GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtNombre"
+                                       GridPane.rowIndex="1"
+                                       GridPane.columnIndex="1"/>
+                            <Label text="Precio base:" GridPane.rowIndex="2"
+                                   GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtPrecio"
+                                       promptText="Ej: 25000"
+                                       GridPane.rowIndex="2"
+                                       GridPane.columnIndex="1"/>
+                            <Label text="Proveedor:" GridPane.rowIndex="3"
+                                   GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="cmbProveedor"
+                                      promptText="Selecciona un proveedor"
+                                      GridPane.rowIndex="3"
+                                      GridPane.columnIndex="1"/>
 
-                <GridPane hgap="12" vgap="12">
-                    <Label text="Código:" GridPane.rowIndex="0"
-                           GridPane.columnIndex="0"/>
-                    <TextField fx:id="txtCodigo"
-                               promptText="ABC-123"
-                               GridPane.rowIndex="0"
-                               GridPane.columnIndex="1"/>
+                            <Label text="Tipo de prenda:" GridPane.rowIndex="4"
+                                   GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="cmbTipo"
+                                      promptText="Selecciona el tipo"
+                                      GridPane.rowIndex="4"
+                                      GridPane.columnIndex="1"/>
+                            <Label text="Estado:" GridPane.rowIndex="5"
+                                   GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="cmbEstado"
+                                      promptText="Selecciona el estado"
+                                      GridPane.rowIndex="5"
+                                      GridPane.columnIndex="1"/>
+                        </GridPane>
+                        <Label text="Características específicas"
+                               styleClass="section-title"/>
+                        <GridPane fx:id="panelEspecifico"
+                                  hgap="12" vgap="12">
+                        </GridPane>
+                        <HBox spacing="10">
+                            <Button text="Registrar"
+                                    onAction="#registrar"/>
+                            <Button text="Actualizar"
+                                    onAction="#actualizar"/>
+                            <Button text="Eliminar"
+                                    onAction="#eliminar"/>
+                            <Button text="Limpiar"
+                                    onAction="#limpiarFormulario"/>
+                        </HBox>
+                    </VBox>
 
-                    <Label text="Nombre:" GridPane.rowIndex="1"
-                           GridPane.columnIndex="0"/>
-                    <TextField fx:id="txtNombre"
-                               GridPane.rowIndex="1"
-                               GridPane.columnIndex="1"/>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Buscar prenda:"
+                               styleClass="description"/>
+                        <TextField fx:id="txtBuscar"
+                                   promptText="Código, nombre o proveedor..."
+                                   prefWidth="300"/>
+                        <Label text="Tipo:"
+                               styleClass="description"/>
+                        <ComboBox fx:id="cmbFiltroTipo"
+                                  promptText="Todos los tipos"
+                                  prefWidth="170"/>
+                    </HBox>
 
-                    <Label text="Precio base:" GridPane.rowIndex="2"
-                           GridPane.columnIndex="0"/>
-                    <TextField fx:id="txtPrecio"
-                               promptText="Ej: 25000"
-                               GridPane.rowIndex="2"
-                               GridPane.columnIndex="1"/>
-
-                    <Label text="Proveedor:" GridPane.rowIndex="3"
-                           GridPane.columnIndex="0"/>
-                    <ComboBox fx:id="cmbProveedor"
-                              promptText="Selecciona un proveedor"
-                              GridPane.rowIndex="3"
-                              GridPane.columnIndex="1"/>
-
-                    <Label text="Tipo de prenda:" GridPane.rowIndex="4"
-                           GridPane.columnIndex="0"/>
-                    <ComboBox fx:id="cmbTipo"
-                              promptText="Selecciona el tipo"
-                              GridPane.rowIndex="4"
-                              GridPane.columnIndex="1"/>
-
-                    <Label text="Estado:"
-                           GridPane.rowIndex="5"
-                           GridPane.columnIndex="0"/>
-
-                    <ComboBox fx:id="cmbEstado"
-                              promptText="Selecciona el estado"
-                              GridPane.rowIndex="5"
-                              GridPane.columnIndex="1"/>
-                </GridPane>
-
-                <Label text="Características específicas"
-                       styleClass="section-title"/>
-
-                <GridPane fx:id="panelEspecifico"
-                          hgap="12" vgap="12">
-                </GridPane>
-
-                <HBox spacing="10">
-                    <Button text="Registrar"
-                            onAction="#registrar"/>
-
-                    <Button text="Actualizar"
-                            onAction="#actualizar"/>
-
-                    <Button text="Eliminar"
-                            onAction="#eliminar"/>
-
-                    <Button text="Limpiar"
-                            onAction="#limpiarFormulario"/>
-                </HBox>
-
-            </VBox>
-
-            <Label text="Prendas registradas"
-                   styleClass="section-title"/>
-
-            <TableView fx:id="tablaPrendas"
-                       VBox.vgrow="ALWAYS">
-                <columns>
-                    <TableColumn fx:id="colCodigo"
-                                 text="Código" prefWidth="110"/>
-                    <TableColumn fx:id="colNombre"
-                                 text="Nombre" prefWidth="180"/>
-                    <TableColumn fx:id="colTipo"
-                                 text="Tipo" prefWidth="110"/>
-                    <TableColumn fx:id="colProveedor"
-                                 text="Proveedor" prefWidth="180"/>
-                    <TableColumn fx:id="colEstado"
-                                 text="Estado" prefWidth="130"/>
-                    <TableColumn fx:id="colPrecio"
-                                 text="Precio final" prefWidth="130"/>
-                </columns>
-            </TableView>
-
-        </VBox>
+                    <Label text="Prendas registradas"
+                           styleClass="section-title"/>
+                    <TableView fx:id="tablaPrendas"
+                               prefHeight="300"
+                               minHeight="250">
+                        <columns>
+                            <TableColumn fx:id="colCodigo"
+                                         text="Código" prefWidth="110"/>
+                            <TableColumn fx:id="colNombre"
+                                         text="Nombre" prefWidth="180"/>
+                            <TableColumn fx:id="colTipo"
+                                         text="Tipo" prefWidth="110"/>
+                            <TableColumn fx:id="colProveedor"
+                                         text="Proveedor" prefWidth="180"/>
+                            <TableColumn fx:id="colEstado"
+                                         text="Estado" prefWidth="130"/>
+                            <TableColumn fx:id="colPrecio"
+                                         text="Precio final" prefWidth="130"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </content>
+        </ScrollPane>
     </center>
+
 
 </BorderPane>

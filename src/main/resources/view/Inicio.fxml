@@ -10,7 +10,6 @@
             prefHeight="700"
             styleClass="main-container">
 
-
     <left>
         <VBox spacing="25" prefWidth="220" styleClass="sidebar">
             <Label text="TRENDY CLOTHES" styleClass="logo"/>
@@ -31,7 +30,6 @@
 
         </VBox>
     </left>
-
     <center>
         <VBox spacing="25" styleClass="content">
             <HBox alignment="CENTER_LEFT">
@@ -44,17 +42,24 @@
             <HBox spacing="20">
                 <VBox spacing="10" styleClass="info-card">
                     <Label text="Prendas registradas"/>
-                    <Label text="0" styleClass="number"/>
+                    <Label fx:id="lblTotalPrendas"
+                           text="0"
+                           styleClass="number"/>
                 </VBox>
+
                 <VBox spacing="10" styleClass="info-card">
-                    <Label text="proveedores"/>
-                    <Label text="0" styleClass="number"/>
+                    <Label text="Proveedores registrados"/>
+                    <Label fx:id="lblTotalProveedores"
+                           text="0"
+                           styleClass="number"/>
                 </VBox>
             </HBox>
             <Label text="Accesos rápidos" styleClass="section-title"/>
             <HBox spacing="15">
-                <Button text="Gestionar prendas"/>
-                <Button text="Gestionar proveedores"/>
+                <Button text="Gestionar prendas"
+                        onAction="#mostrarPrendas"/>
+                <Button text="Gestionar proveedores"
+                        onAction="#mostrarProveedores"/>
             </HBox>
         </VBox>
     </center>

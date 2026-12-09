@@ -25,8 +25,13 @@ import javafx.beans.property.ReadOnlyDoubleWrapper;
 import model.Superior;
 import repository.PrendaJdbcRepository;
 import model.Inferior;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import java.util.Locale;
 
 public class PrendaController {
+    private ObservableList<Prenda> listaPrendas;
+    private FilteredList<Prenda> prendasFiltradas;
     @FXML
     private ComboBox<String> cmbTipo;
     private ComboBox<String> cmbTalla;
@@ -38,6 +43,10 @@ public class PrendaController {
     private TextField txtNombre;
     @FXML
     private TextField txtPrecio;
+    @FXML
+    private TextField txtBuscar;
+    @FXML
+    private ComboBox<String> cmbFiltroTipo;
     @FXML
     private TableView<Prenda> tablaPrendas;
     @FXML
@@ -97,10 +106,50 @@ public class PrendaController {
                         mostrarPrendaSeleccionada(seleccionada);
                     }
                 });
+        cmbFiltroTipo.setItems(
+                FXCollections.observableArrayList(
+                        "Todos",
+                        "Superior",
+                        "Inferior"
+                )
+        );
+        cmbFiltroTipo.setValue("Todos");
+        txtBuscar.textProperty().addListener((observable, anterior, nuevo) -> {
+            filtrarPrendas(nuevo);
+        });
+        cmbFiltroTipo.setOnAction(event -> {
+            filtrarPrendas(txtBuscar.getText());
+        });
 
         cargarPrendas();
 
     }
+    private void filtrarPrendas(String texto) {
+        if (prendasFiltradas == null) {
+            return;
+        }
+        String filtro = texto == null
+                ? ""
+                : texto.trim().toLowerCase(Locale.ROOT);
+        String tipoSeleccionado = cmbFiltroTipo.getValue();
+        prendasFiltradas.setPredicate(prenda -> {
+            String tipo = prenda instanceof Superior
+                    ? "superior"
+                    : "inferior";
+            boolean coincideTexto =
+                    String.valueOf(prenda.getCodigo()).toLowerCase(Locale.ROOT).contains(filtro)
+                            || String.valueOf(prenda.getNombre()).toLowerCase(Locale.ROOT).contains(filtro)
+                            || tipo.contains(filtro)
+                            || String.valueOf(prenda.getProveedor().getNombre()).toLowerCase(Locale.ROOT).contains(filtro)
+                            || String.valueOf(prenda.getEstado()).toLowerCase(Locale.ROOT).contains(filtro);
+            boolean coincideTipo =
+                    tipoSeleccionado == null
+                            || tipoSeleccionado.equals("Todos")
+                            || tipo.equals(tipoSeleccionado.toLowerCase(Locale.ROOT));
+            return coincideTexto && coincideTipo;
+        });
+    }
+
 
     private void configurarTabla() {
         colCodigo.setCellValueFactory(
@@ -229,9 +278,17 @@ public class PrendaController {
     private void cargarPrendas() {
         try {
             List<Prenda> prendas = repositorioPrenda.listar();
+            System.out.println("Prendas encontradas: " + prendas.size());
+            System.out.println("Tabla conectada: " + tablaPrendas);
 
-            tablaPrendas.setItems(FXCollections.observableArrayList(prendas));
-        }
+            listaPrendas = FXCollections.observableArrayList(prendas);
+            prendasFiltradas = new FilteredList<>(listaPrendas, p -> true);
+            tablaPrendas.setItems(prendasFiltradas);
+
+            System.out.println("Columnas: " + tablaPrendas.getColumns().size());
+            System.out.println("Ancho tabla: " + tablaPrendas.getWidth());
+            System.out.println("Alto tabla: " + tablaPrendas.getHeight());
+            System.out.println("Filas en tabla: " + tablaPrendas.getItems().size());}
         catch (SQLException | IllegalArgumentException e) {
             mostrarError("No se pudieron cargar los prendas: " + e.getMessage());
         }

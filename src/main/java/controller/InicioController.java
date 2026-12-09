@@ -5,10 +5,36 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import java.io.IOException;
+import javafx.scene.control.Label;
+import repository.PrendaJdbcRepository;
+import repository.ProveedorJdbcRepository;
+import java.sql.SQLException;
 
 public class InicioController {
+
     @FXML
-    private void mostrarInicio(ActionEvent event){
+    private Label lblTotalPrendas;
+    @FXML
+    private Label lblTotalProveedores;
+    private final PrendaJdbcRepository repositorioPrenda =
+            new PrendaJdbcRepository();
+    private final ProveedorJdbcRepository repositorioProveedor =
+            new ProveedorJdbcRepository();
+    @FXML
+    public void initialize() {
+        try {
+            int totalPrendas = repositorioPrenda.listar().size();
+            int totalProveedores = repositorioProveedor.listar().size();
+            lblTotalPrendas.setText(String.valueOf(totalPrendas));
+            lblTotalProveedores.setText(String.valueOf(totalProveedores));
+        } catch (SQLException e) {
+            e.printStackTrace();
+            lblTotalPrendas.setText("Error");
+            lblTotalProveedores.setText("Error");
+        }
+    }
+    @FXML
+    private void mostrarInicio(ActionEvent event) {
         System.out.println("Seleccionaste inicio");
     }
     @FXML
