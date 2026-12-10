@@ -34,6 +34,7 @@ public class Inferior extends Prenda implements Promocionable {
         }
         this.corte = corte.trim().toLowerCase();
     }
+    @Override
     public double calcularPrecioFinal() {
         double precioFinal = getPrecioBase();
         if(corte.equals("slim") || corte.equals("holgado")){

@@ -28,6 +28,7 @@ import model.Inferior;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import java.util.Locale;
+import model.Promocionable;
 
 public class PrendaController {
     private ObservableList<Prenda> listaPrendas;
@@ -62,6 +63,8 @@ public class PrendaController {
 
     @FXML
     private TableColumn<Prenda, Number> colPrecio;
+    @FXML
+    private TableColumn<Prenda, Number> colPrecioOferta;
     @FXML
     private ComboBox<Proveedor> cmbProveedor;
     private ComboBox<String> cmbCorte;
@@ -124,15 +127,20 @@ public class PrendaController {
         cargarPrendas();
 
     }
+
     private void filtrarPrendas(String texto) {
+        filtrarPrendas(texto, cmbFiltroTipo.getValue());
+    }
+    private void filtrarPrendas(String texto, String tipoSeleccionado) {
+
         if (prendasFiltradas == null) {
             return;
         }
         String filtro = texto == null
                 ? ""
                 : texto.trim().toLowerCase(Locale.ROOT);
-        String tipoSeleccionado = cmbFiltroTipo.getValue();
         prendasFiltradas.setPredicate(prenda -> {
+
             String tipo = prenda instanceof Superior
                     ? "superior"
                     : "inferior";
@@ -149,7 +157,6 @@ public class PrendaController {
             return coincideTexto && coincideTipo;
         });
     }
-
 
     private void configurarTabla() {
         colCodigo.setCellValueFactory(
@@ -182,6 +189,17 @@ public class PrendaController {
                 dato -> new ReadOnlyDoubleWrapper(
                         dato.getValue().calcularPrecioFinal()
                 )
+        );
+        colPrecioOferta.setCellValueFactory(
+                dato -> {
+                    Prenda prenda = dato.getValue();
+                    if (prenda instanceof Promocionable) {
+                        return new ReadOnlyDoubleWrapper(
+                                ((Promocionable) prenda).calcularPrecioOferta()
+                        );
+                    }
+                    return new ReadOnlyDoubleWrapper(0);
+                }
         );
     }
 
