@@ -22,4 +22,41 @@ public class PrendaJdbcRepository {
     public void eliminar(String codigo) throws SQLException {
         prendaDAO.eliminar(codigo);
     }
+
+    public int contarStockSinVender(List<Prenda> prendas) {
+
+        int cantidad = 0;
+
+        for (Prenda prenda : prendas) {
+
+            String estado = prenda.getEstado();
+
+            if ("Ingresada".equals(estado)
+                    || "En exhibición".equals(estado)
+                    || "Reservada".equals(estado)) {
+
+                cantidad++;
+            }
+        }
+
+        return cantidad;
+    }
+
+    public int contarStockDisponible(List<Prenda> prendas) {
+
+        int cantidad = 0;
+
+        for (Prenda prenda : prendas) {
+
+            String estado = prenda.getEstado();
+
+            if ("Ingresada".equals(estado)
+                    || "En exhibición".equals(estado)) {
+
+                cantidad++;
+            }
+        }
+
+        return cantidad;
+    }
 }

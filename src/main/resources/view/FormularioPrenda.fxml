@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controller.FormularioPrendaController"
+            stylesheets="@../css/estilos.css"
+            fitToWidth="true"
+            prefWidth="600"
+            prefHeight="650">
+
+    <content>
+        <VBox spacing="18"
+              styleClass="main-container, content">
+
+            <Label fx:id="lblTitulo"
+                   text="Registrar prenda"
+                   styleClass="page-title"/>
+
+            <GridPane hgap="12" vgap="12">
+
+                <Label text="Código:"
+                       GridPane.rowIndex="0"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="txtCodigo"
+                           promptText="ABC-123"
+                           GridPane.rowIndex="0"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Nombre:"
+                       GridPane.rowIndex="1"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="txtNombre"
+                           GridPane.rowIndex="1"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Precio base:"
+                       GridPane.rowIndex="2"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="txtPrecio"
+                           promptText="Ejemplo: 10000"
+                           GridPane.rowIndex="2"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Proveedor:"
+                       GridPane.rowIndex="3"
+                       GridPane.columnIndex="0"/>
+
+                <ComboBox fx:id="cmbProveedor"
+                          promptText="Selecciona un proveedor"
+                          prefWidth="250"
+                          GridPane.rowIndex="3"
+                          GridPane.columnIndex="1"/>
+
+                <Label text="Tipo:"
+                       GridPane.rowIndex="4"
+                       GridPane.columnIndex="0"/>
+
+                <ComboBox fx:id="cmbTipo"
+                          promptText="Selecciona el tipo"
+                          GridPane.rowIndex="4"
+                          GridPane.columnIndex="1"/>
+
+                <Label text="Estado:"
+                       GridPane.rowIndex="5"
+                       GridPane.columnIndex="0"/>
+
+                <ComboBox fx:id="cmbEstado"
+                          GridPane.rowIndex="5"
+                          GridPane.columnIndex="1"/>
+
+            </GridPane>
+
+            <Label text="Características específicas"
+                   styleClass="section-title"/>
+
+            <GridPane fx:id="panelEspecifico"
+                      hgap="12"
+                      vgap="12"/>
+
+            <HBox spacing="10">
+
+                <Button text="Guardar"
+                        onAction="#guardar"/>
+
+                <Button text="Cancelar"
+                        onAction="#cancelar"/>
+
+            </HBox>
+
+        </VBox>
+    </content>
+
+</ScrollPane>

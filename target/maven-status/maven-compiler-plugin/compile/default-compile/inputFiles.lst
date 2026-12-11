@@ -4,6 +4,10 @@ C:\Users\minja\Downloads\trendy-clothes\src\main\java\config\PruebaConexion.java
 C:\Users\minja\Downloads\trendy-clothes\src\main\java\controller\InicioController.java
 C:\Users\minja\Downloads\trendy-clothes\src\main\java\controller\PrendaController.java
 C:\Users\minja\Downloads\trendy-clothes\src\main\java\controller\ProveedorController.java
+C:\Users\minja\Downloads\trendy-clothes\src\main\java\DAO\jdbc\PrendaJdbcDAO.java
+C:\Users\minja\Downloads\trendy-clothes\src\main\java\DAO\jdbc\ProveedorJdbcDAO.java
+C:\Users\minja\Downloads\trendy-clothes\src\main\java\DAO\PrendaDAO.java
+C:\Users\minja\Downloads\trendy-clothes\src\main\java\DAO\ProveedorDAO.java
 C:\Users\minja\Downloads\trendy-clothes\src\main\java\model\Inferior.java
 C:\Users\minja\Downloads\trendy-clothes\src\main\java\model\Prenda.java
 C:\Users\minja\Downloads\trendy-clothes\src\main\java\model\Promocionable.java

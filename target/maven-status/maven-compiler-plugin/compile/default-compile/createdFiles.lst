@@ -1,0 +1,4 @@
+dao\jdbc\PrendaJdbcDAO.class
+dao\jdbc\ProveedorJdbcDAO.class
+dao\PrendaDAO.class
+dao\ProveedorDAO.class

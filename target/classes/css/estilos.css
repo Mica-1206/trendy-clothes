@@ -48,3 +48,13 @@
 .separator .line {
     -fx-border-color: #514848;
 }
+.welcome-title {
+    -fx-text-fill: #292626;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+.section-title {
+    -fx-text-fill: #292626;
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+}

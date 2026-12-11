@@ -29,6 +29,7 @@ import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import java.util.Locale;
 import model.Promocionable;
+import javafx.stage.Modality;
 
 public class PrendaController {
     private ObservableList<Prenda> listaPrendas;
@@ -302,6 +303,7 @@ public class PrendaController {
             listaPrendas = FXCollections.observableArrayList(prendas);
             prendasFiltradas = new FilteredList<>(listaPrendas, p -> true);
             tablaPrendas.setItems(prendasFiltradas);
+            filtrarPrendas(txtBuscar.getText());
 
             System.out.println("Columnas: " + tablaPrendas.getColumns().size());
             System.out.println("Ancho tabla: " + tablaPrendas.getWidth());

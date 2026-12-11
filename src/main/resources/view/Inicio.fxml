@@ -54,6 +54,26 @@
                            styleClass="number"/>
                 </VBox>
             </HBox>
+            <HBox spacing="20">
+
+                <VBox spacing="10" styleClass="info-card">
+                    <Label text="Stock sin vender"/>
+
+                    <Label fx:id="lblStockSinVender"
+                           text="0"
+                           styleClass="number"/>
+                </VBox>
+
+                <VBox spacing="10" styleClass="info-card">
+                    <Label text="Stock disponible"/>
+
+                    <Label fx:id="lblStockDisponible"
+                           text="0"
+                           styleClass="number"/>
+                </VBox>
+
+            </HBox>
+
             <Label text="Accesos rápidos" styleClass="section-title"/>
             <HBox spacing="15">
                 <Button text="Gestionar prendas"
