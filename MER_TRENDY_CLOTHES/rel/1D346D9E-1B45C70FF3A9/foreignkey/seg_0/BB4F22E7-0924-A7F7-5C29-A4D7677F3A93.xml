@@ -1,0 +1,16 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="BB4F22E7-0924-A7F7-5C29-A4D7677F3A93" containerWithKeyObject="279408C1-023C-C58C-173E-44B31D36F61E" localFKIndex="A41506BC-4F82-9AA4-2148-E07786814D83" name="PRENDA_SUPERIOR_PRENDA_FK">
+<createdBy>Usuario</createdBy>
+<createdTime>2026-12-13 02:07:49 UTC</createdTime>
+<ownerDesignName>MER_TRENDY_CLOTHES</ownerDesignName>
+<referredTableLongName>PRENDA</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>0AB6E84C-106E-DEA3-B69C-3D6839CD2A11</referredTableID>
+<keyObject>5DB0A165-3285-13B3-E7DC-45892D119002</keyObject>
+<referredKeyID>5DB0A165-3285-13B3-E7DC-45892D119002</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>CODIGO</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>
