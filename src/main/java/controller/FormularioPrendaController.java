@@ -7,8 +7,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
-import javafx.stage.Stage;
-
+import javafx.collections.ObservableList;
 import model.Inferior;
 import model.Prenda;
 import model.Proveedor;
@@ -19,11 +18,39 @@ import repository.ProveedorJdbcRepository;
 
 import java.sql.SQLException;
 import java.util.List;
+import controller.ProveedorController;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import javafx.stage.Modality;
+import java.io.IOException;
 
 public class FormularioPrendaController {
 
     @FXML
     private Label lblTitulo;
+    @FXML
+    private void abrirNuevoProveedor() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/view/Proveedor.fxml")
+            );
+            Scene scene = new Scene(loader.load());
+            ProveedorController controlador = loader.getController();
+            controlador.setAlRegistrarProveedor(proveedor -> {
+                cargarProveedores();
+                cmbProveedor.setValue(proveedor);
+            });
+            Stage ventana = new Stage();
+            ventana.setTitle("Nuevo proveedor");
+            ventana.setScene(scene);
+            ventana.initModality(javafx.stage.Modality.APPLICATION_MODAL);
+            ventana.initOwner(cmbProveedor.getScene().getWindow());
+            ventana.showAndWait();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 
     @FXML
     private TextField txtCodigo;
@@ -386,5 +413,20 @@ public class FormularioPrendaController {
         alerta.setHeaderText(null);
         alerta.setContentText(mensaje);
         alerta.showAndWait();
+    }
+    private void cargarProveedores() {
+        try {
+            List<Proveedor> proveedores = repositorioProveedor.listar();
+
+            ObservableList<Proveedor> datos =
+                    FXCollections.observableArrayList(proveedores);
+
+            cmbProveedor.setItems(datos);
+
+        } catch (SQLException e) {
+            mostrarError(
+                    "No se pudieron cargar los proveedores: " + e.getMessage()
+            );
+        }
     }
 }

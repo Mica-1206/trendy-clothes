@@ -17,6 +17,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.event.ActionEvent;
 import java.io.IOException;
+import java.util.function.Consumer;
 
 public class ProveedorController {
     @FXML
@@ -87,10 +88,14 @@ public class ProveedorController {
                 return;
             }
             repositorio.registrar(proveedor);
-            mostrarMensajeExito(
-                    "Exito",
-                    "Proveedor registrado correctamente"
-            );
+
+            if (alRegistrarProveedor != null) {
+                alRegistrarProveedor.accept(proveedor);
+                Stage ventana = (Stage) txtRut.getScene().getWindow();
+                ventana.close();
+                return;
+            }
+            mostrarMensajeExito("Exito", "Proveedor registrado correctamente");
             limpiar();
             cargarProveedores();
         } catch (IllegalArgumentException e) {
@@ -204,5 +209,10 @@ public class ProveedorController {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+    private Consumer<Proveedor> alRegistrarProveedor;
+
+    public void setAlRegistrarProveedor(Consumer<Proveedor> callback) {
+        this.alRegistrarProveedor = callback;
     }
 }
