@@ -9,7 +9,8 @@ public class ConexionBD {
     private static final String USUARIO = "ADMIN";
     private static final String CLAVE = "DSanJoa2026.";
     private static final String SERVICIO = "poooracle_low";
-    private static final String WALLET = "C:\\Users\\Usuario\\Downloads\\Wallet_poooracle";
+    // RUTA DEL WALLET
+    private static final String WALLET = "PROFE AQUI VA SU RUTA DEL WALLET";
 
 
     public static Connection conectar() throws SQLException {
